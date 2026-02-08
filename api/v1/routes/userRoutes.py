@@ -15,6 +15,7 @@ from api.v1.controllers.userController import (
     logout_user as logout_user_controller,
     get_cookie_options
 )
+from api.v1.middleware.validateToken import validate_token
 
 # Router
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
@@ -48,6 +49,15 @@ class UserPayload(BaseModel):
 class UserResponse(BaseModel):
     """User response"""
     user: UserPayload
+
+
+class MeResponse(BaseModel):
+    """User me endpoint response"""
+    id: str
+    email: str
+    firstName: str
+    lastName: str
+    role: str
 
 
 class MessageResponse(BaseModel):
@@ -162,3 +172,21 @@ async def logout(response: Response):
     logout_user_controller()
     
     return MessageResponse(message="Logged out successfully")
+
+
+@router.get("/me", response_model=MeResponse, status_code=200)
+async def get_me(user: dict = Depends(validate_token)):
+    """
+    Get current authenticated user information.
+    
+    Requires valid JWT token in cookies.
+    
+    Returns user data including id, email, firstName, lastName, and role.
+    """
+    return MeResponse(
+        id=user["id"],
+        email=user["email"],
+        firstName=user["first_name"],
+        lastName=user["last_name"],
+        role=user["role"]
+    )

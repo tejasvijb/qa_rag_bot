@@ -23,7 +23,7 @@ def get_db():
 
 
 async def validate_token(
-    access_token: Optional[str] = Cookie(None),
+    accessToken: Optional[str] = Cookie(None),
     db: Session = Depends(get_db)
 ) -> dict:
     """
@@ -37,7 +37,7 @@ async def validate_token(
             return {"message": f"Hello {user['email']}"}
     
     Args:
-        access_token: JWT token from cookies
+        accessToken: JWT token from cookies
         db: Database session
     
     Returns:
@@ -48,7 +48,7 @@ async def validate_token(
     """
     
     # Check if token is provided
-    if not access_token:
+    if not accessToken:
         raise HTTPException(
             status_code=401,
             detail="User is not authorized or token is missing"
@@ -64,7 +64,7 @@ async def validate_token(
     
     try:
         # Verify and decode token
-        payload = jwt_decode(access_token, access_token_secret, algorithms=["HS256"])
+        payload = jwt_decode(accessToken, access_token_secret, algorithms=["HS256"])
         user_id: str = payload.get("user", {}).get("id")
         
         if not user_id:
