@@ -50,8 +50,8 @@ async def validate_token(
     # Extract token from cookies - try multiple approaches for compatibility
     access_token = request.cookies.get("accessToken")
     
-    print(f"[validate_token] Request : {request.url.path} {request.method}")
-    print(f"[validate_token] Received cookies: {request.cookies}")
+    # print(f"[validate_token] Request : {request.url.path} {request.method}")
+    # print(f"[validate_token] Received cookies: {request.cookies}")
     print(f"[validate_token] accessToken: {access_token}")
     
     # Check if token is provided

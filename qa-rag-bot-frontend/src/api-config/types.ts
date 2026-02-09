@@ -18,8 +18,8 @@ export type LoginRequestBody = {
 
 export type RegisterRequestBody = {
     email: string;
-    firstName: string;
-    lastName: string;
+    first_name: string;
+    last_name: string;
     password: string;
     role?: UserRole;
 };

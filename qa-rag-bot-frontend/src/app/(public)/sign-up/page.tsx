@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useMutation } from "@tanstack/react-query";
-// import { authQueryOptions } from "@/api-config/queryOptions/authQueries";
+import { authQueryOptions } from "@/api-config/queryOptions/authQueries";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -12,21 +12,21 @@ export default function SignUpPage() {
   const router = useRouter();
 
   const { mutate: signUpMutate, isPending } = useMutation({
-    // mutationFn: authQueryOptions.signUpOptions.mutationFunction,
-    // onSuccess: () => {
-    //   toast.success("Signed up successfully! Please sign in.");
-    //   router.push("/sign-in");
-    // },
-    // // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    // onError: (error: any) => {
-    //   toast.error(`Sign up failed: ${error.response?.data?.message || error.message}`);
-    // },
+    mutationFn: authQueryOptions.signUpOptions.mutationFunction,
+    onSuccess: () => {
+      toast.success("Signed up successfully! Please sign in.");
+      router.push("/sign-in");
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (error: any) => {
+      toast.error(`Sign up failed: ${error.response?.data?.message || error.message}`);
+    },
 
   });
 
 
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -39,19 +39,19 @@ export default function SignUpPage() {
     }
 
     const signUpData = {
-      firstName: formData.get("firstName") as string,
-      lastName: formData.get("lastName") as string,
+      first_name: formData.get("firstName") as string,
+      last_name: formData.get("lastName") as string,
       email: formData.get("email") as string,
       password: password,
     };
 
-    // signUpMutate({ body: signUpData });
+    signUpMutate({ body: signUpData });
 
 
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-red-50">
+    <div className="min-h-screen bg-linear-to-br from-white via-blue-50 to-red-50">
       <div className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center gap-10 px-6 py-12 sm:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -74,7 +74,7 @@ export default function SignUpPage() {
             <p className="text-base text-gray-600 sm:text-lg">
               Start leveraging AI-powered Q&A for your web content. Crawl websites, get contextual answers, and combine multiple embeddings for superior results.
             </p>
-            <div className="rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-blue-50 p-6">
+            <div className="rounded-2xl border border-red-200 bg-linear-to-br from-red-50 to-blue-50 p-6">
               <p className="text-xs uppercase tracking-[0.4em] text-gray-600">What you get</p>
               <div className="mt-4 grid gap-3 text-sm text-gray-700">
                 <p>• Intelligent website crawling and content indexing.</p>
@@ -89,7 +89,7 @@ export default function SignUpPage() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
             onSubmit={handleSubmit}
-            className="space-y-6 rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-6 shadow-lg"
+            className="space-y-6 rounded-2xl border border-gray-200 bg-linear-to-br from-gray-50 to-white p-6 shadow-lg"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col space-y-2">
@@ -177,7 +177,7 @@ export default function SignUpPage() {
             <Button
               disabled={isPending}
               type="submit"
-              className="w-full bg-gradient-to-r from-blue-600 to-red-600 text-base text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+              className="w-full bg-linear-to-r from-blue-600 to-red-600 text-base text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all"
             >
               {isPending ? "Creating account..." : "Create account"}
             </Button>
