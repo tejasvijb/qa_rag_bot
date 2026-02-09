@@ -17,10 +17,30 @@ const axiosParams = {
 // Create axios instance with default params
 const axiosInstance = axios.create(axiosParams);
 
+// Add request interceptor to log requests
+axiosInstance.interceptors.request.use((config) => {
+    console.log(`[API Request] ${config.method?.toUpperCase()} ${config.url}`, {
+        headers: config.headers,
+        withCredentials: config.withCredentials,
+        config,
+    });
+    return config;
+});
+
 // Add response interceptor to handle 401 errors
 axiosInstance.interceptors.response.use(
-    (response) => response,
+    (response) => {
+        console.log(
+            `[API Response] ${response.status} ${response.config.url}`,
+            response.data,
+        );
+        return response;
+    },
     (error) => {
+        console.error(
+            `[API Error] ${error.response?.status} ${error.config?.url}`,
+            error.response?.data,
+        );
         if (axios.isAxiosError(error) && error.response?.status === 401) {
             // Only redirect if not already on sign-in page
             if (
@@ -31,11 +51,11 @@ axiosInstance.interceptors.response.use(
             }
         }
         return Promise.reject(error);
-    }
+    },
 );
 
 export const didAbort = (
-    error: unknown
+    error: unknown,
 ): error is Cancel & { aborted: boolean } => axios.isCancel(error);
 
 const getCancelSource = () => axios.CancelToken.source();

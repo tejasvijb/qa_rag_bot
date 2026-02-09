@@ -33,7 +33,6 @@ export type UserWithoutConfirmPassword = Omit<
 
 // Response types
 export type LoginInfoAPIResponse = {
-    accessToken: string;
     user: PersistedUser;
 };
 

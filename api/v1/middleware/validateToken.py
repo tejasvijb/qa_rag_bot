@@ -4,7 +4,7 @@ Token validation middleware for FastAPI
 import os
 from datetime import datetime
 from typing import Optional
-from fastapi import Depends, HTTPException, Cookie
+from fastapi import Depends, HTTPException, Cookie, Request
 from jwt import decode as jwt_decode
 from jwt import DecodeError, ExpiredSignatureError
 from sqlalchemy.orm import Session
@@ -23,7 +23,7 @@ def get_db():
 
 
 async def validate_token(
-    accessToken: Optional[str] = Cookie(None),
+    request: Request,
     db: Session = Depends(get_db)
 ) -> dict:
     """
@@ -37,7 +37,7 @@ async def validate_token(
             return {"message": f"Hello {user['email']}"}
     
     Args:
-        accessToken: JWT token from cookies
+        request: FastAPI request object to extract cookies from
         db: Database session
     
     Returns:
@@ -46,9 +46,17 @@ async def validate_token(
     Raises:
         HTTPException: If token is missing, invalid, or user not found
     """
+
+    # Extract token from cookies - try multiple approaches for compatibility
+    access_token = request.cookies.get("accessToken")
+    
+    print(f"[validate_token] Request : {request.url.path} {request.method}")
+    print(f"[validate_token] Received cookies: {request.cookies}")
+    print(f"[validate_token] accessToken: {access_token}")
     
     # Check if token is provided
-    if not accessToken:
+    if not access_token:
+        print("[validate_token] No accessToken found in cookies")
         raise HTTPException(
             status_code=401,
             detail="User is not authorized or token is missing"
@@ -64,7 +72,7 @@ async def validate_token(
     
     try:
         # Verify and decode token
-        payload = jwt_decode(accessToken, access_token_secret, algorithms=["HS256"])
+        payload = jwt_decode(access_token, access_token_secret, algorithms=["HS256"])
         user_id: str = payload.get("user", {}).get("id")
         
         if not user_id:
@@ -75,6 +83,7 @@ async def validate_token(
     except DecodeError:
         raise HTTPException(status_code=401, detail="Invalid token")
     except Exception as e:
+        print(f"[validate_token] Token decode error: {str(e)}")
         raise HTTPException(status_code=401, detail="User is not authorized")
     
     # Query user from database

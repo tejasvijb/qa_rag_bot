@@ -129,6 +129,9 @@ async def login(
     
     # Set cookie
     cookie_options = get_cookie_options()
+    print(f"[login] Setting cookie with options: {cookie_options}")
+    print(f"[login] Access token generated: {access_token[:50]}..." if access_token else "No token")
+    
     response.set_cookie(
         key=cookie_options["key"],
         value=access_token,
@@ -138,6 +141,8 @@ async def login(
         samesite=cookie_options["samesite"],
         secure=cookie_options["secure"]
     )
+    
+    print(f"[login] Cookie set successfully for user: {user.email}")
     
     return UserResponse(
         user=UserPayload(

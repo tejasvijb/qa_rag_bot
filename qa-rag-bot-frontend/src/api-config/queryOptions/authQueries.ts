@@ -16,5 +16,7 @@ export const authQueryOptions = {
     fetchCurrentUserOptions: queryOptions({
         queryFn: fetchCurrentUser,
         queryKey: ["currentUser"],
+        staleTime: 0, // Force refetch on every mount
+        gcTime: 0, // Don't cache
     }),
 };
