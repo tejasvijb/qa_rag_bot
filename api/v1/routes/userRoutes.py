@@ -41,8 +41,8 @@ class UserPayload(BaseModel):
     """JWT user payload"""
     id: str
     email: str
-    first_name: str
-    last_name: str
+    firstName: str
+    lastName: str
     role: str
 
 
@@ -80,8 +80,8 @@ async def register(request: RegisterUserRequest, db: Session = Depends(get_db)):
     Register a new user.
     
     - **email**: User email address
-    - **first_name**: User first name
-    - **last_name**: User last name
+    - **firstName**: User first name
+    - **lastName**: User last name
     - **password**: User password (min 8 chars)
     - **role**: User role (user or admin, defaults to user)
     
@@ -89,8 +89,8 @@ async def register(request: RegisterUserRequest, db: Session = Depends(get_db)):
     """
     user = register_user_controller(
         email=request.email,
-        first_name=request.first_name,
-        last_name=request.last_name,
+        firstName=request.first_name,
+        lastName=request.last_name,
         password=request.password,
         role=request.role,
         db=db
@@ -100,8 +100,8 @@ async def register(request: RegisterUserRequest, db: Session = Depends(get_db)):
         user=UserPayload(
             id=user.id,
             email=user.email,
-            first_name=user.first_name,
-            last_name=user.last_name,
+            firstName=user.firstName,
+            lastName=user.lastName,
             role=user.role
         )
     )
@@ -148,8 +148,8 @@ async def login(
         user=UserPayload(
             id=user.id,
             email=user.email,
-            first_name=user.first_name,
-            last_name=user.last_name,
+            firstName=user.firstName,
+            lastName=user.lastName,
             role=user.role
         )
     )
@@ -191,7 +191,7 @@ async def get_me(user: dict = Depends(validate_token)):
     return MeResponse(
         id=user["id"],
         email=user["email"],
-        firstName=user["first_name"],
-        lastName=user["last_name"],
+        firstName=user["firstName"],
+        lastName=user["lastName"],
         role=user["role"]
     )

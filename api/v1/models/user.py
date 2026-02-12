@@ -29,13 +29,13 @@ class User(Base):
         info={"description": "User email address"}
     )
     
-    first_name = Column(
+    firstName = Column(
         String(64),
         nullable=False,
         info={"description": "User first name (2-64 chars)"}
     )
     
-    last_name = Column(
+    lastName = Column(
         String(64),
         nullable=False,
         info={"description": "User last name (2-64 chars)"}
@@ -99,8 +99,8 @@ class User(Base):
         data = {
             'id': self.id,
             'email': self.email,
-            'first_name': self.first_name,
-            'last_name': self.last_name,
+            'firstName': self.firstName,
+            'lastName': self.lastName,
             'role': self.role,
             'is_active': self.is_active,
             'created_at': self.created_at.isoformat() if self.created_at else None,

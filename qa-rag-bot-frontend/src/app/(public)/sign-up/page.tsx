@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 export default function SignUpPage() {
   const router = useRouter();
 
-  const { mutate: signUpMutate, isPending } = useMutation({
+  const { mutate: signUpMutate, isPending, data } = useMutation({
     mutationFn: authQueryOptions.signUpOptions.mutationFunction,
     onSuccess: () => {
       toast.success("Signed up successfully! Please sign in.");
@@ -23,6 +23,9 @@ export default function SignUpPage() {
     },
 
   });
+
+
+  console.log(data)
 
 
 
@@ -39,8 +42,8 @@ export default function SignUpPage() {
     }
 
     const signUpData = {
-      first_name: formData.get("firstName") as string,
-      last_name: formData.get("lastName") as string,
+      firstName: formData.get("firstName") as string,
+      lastName: formData.get("lastName") as string,
       email: formData.get("email") as string,
       password: password,
     };

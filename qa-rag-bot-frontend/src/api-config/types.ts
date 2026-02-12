@@ -18,8 +18,8 @@ export type LoginRequestBody = {
 
 export type RegisterRequestBody = {
     email: string;
-    first_name: string;
-    last_name: string;
+    firstName: string;
+    lastName: string;
     password: string;
     role?: UserRole;
 };
@@ -36,9 +36,7 @@ export type LoginInfoAPIResponse = {
     user: PersistedUser;
 };
 
-export type CurrentUserAPIResponse = {
-    user: PersistedUser;
-};
+export type CurrentUserAPIResponse = PersistedUser
 
 export type RegisterInfoAPIResponse = {
     user: PersistedUser;

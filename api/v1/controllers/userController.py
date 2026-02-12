@@ -50,8 +50,8 @@ def generate_access_token(user: User) -> str:
     user_payload = {
         "id": user.id,
         "email": user.email,
-        "first_name": user.first_name,
-        "last_name": user.last_name,
+        "firstName": user.firstName,
+        "lastName": user.lastName,
         "role": user.role
     }
     
@@ -80,8 +80,8 @@ def get_cookie_options() -> dict:
 
 def register_user(
     email: str,
-    first_name: str,
-    last_name: str,
+    firstName: str,
+    lastName: str,
     password: str,
     role: Optional[str],
     db: Session
@@ -91,8 +91,8 @@ def register_user(
     
     Args:
         email: User email address
-        first_name: User first name
-        last_name: User last name
+        firstName: User first name
+        lastName: User last name
         password: User password (min 8 chars)
         role: User role (user or admin, defaults to user)
         db: Database session
@@ -109,16 +109,16 @@ def register_user(
         raise HTTPException(status_code=400, detail="Email is required")
     
     # Validate names
-    first_name = first_name.strip() if first_name else ""
-    last_name = last_name.strip() if last_name else ""
+    firstName = firstName.strip() if firstName else ""
+    lastName = lastName.strip() if lastName else ""
     
-    if not first_name or not last_name:
+    if not firstName or not lastName:
         raise HTTPException(status_code=400, detail="First name and last name are required")
     
-    if len(first_name) < 2 or len(first_name) > 64:
+    if len(firstName) < 2 or len(firstName) > 64:
         raise HTTPException(status_code=400, detail="First name must be between 2 and 64 characters")
     
-    if len(last_name) < 2 or len(last_name) > 64:
+    if len(lastName) < 2 or len(lastName) > 64:
         raise HTTPException(status_code=400, detail="Last name must be between 2 and 64 characters")
     
     # Validate password
@@ -136,8 +136,8 @@ def register_user(
     # Create new user
     new_user = User(
         email=email,
-        first_name=first_name,
-        last_name=last_name,
+        firstName=firstName,
+        lastName=lastName,
         password=hashed_password,
         role=role or UserRole.USER.value
     )

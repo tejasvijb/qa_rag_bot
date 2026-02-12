@@ -99,7 +99,7 @@ async def validate_token(
     return {
         "id": db_user.id,
         "email": db_user.email,
-        "first_name": db_user.first_name,
-        "last_name": db_user.last_name,
+        "firstName": db_user.firstName,
+        "lastName": db_user.lastName,
         "role": db_user.role
     }

@@ -16,6 +16,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
   const { logout, isLoggingOut, currentUserData } = useAuth();
 
 
+  console.log(currentUserData)
+
+
 
   // const userInitials = currentUserData?.data?.user
   //   ? `${currentUserData.data.user.firstName[0]}${currentUserData.data.user.lastName[0]}`.toUpperCase()
@@ -23,11 +26,11 @@ export default function MainLayout({ children }: { children: ReactNode }) {
 
   return (
     <AuthProvider>
-    <div>
-      Sidebar
-      {children}
-      {currentUserData?.data?.user && currentUserData.data.user.firstName}
-    </div>
+      <div>
+        Sidebar
+        {children}
+        {currentUserData?.data.firstName && currentUserData?.data.firstName}
+      </div>
     </AuthProvider>
   )
 }
