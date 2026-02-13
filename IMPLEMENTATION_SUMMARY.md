@@ -228,3 +228,6 @@ The cleaned text is now ready for:
 3. Examples: [example_usage.py](example_usage.py)
 4. API integration: [api/main.py](api/main.py)
 5. Documentation: [text_extraction/README.md](text_extraction/README.md)
+
+
+requesting feedback
