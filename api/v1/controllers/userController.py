@@ -14,7 +14,7 @@ from api.v1.models.user import User, UserRole
 
 # Constants
 TOKEN_EXPIRY = "15m"
-TOKEN_EXPIRY_SECONDS = 15 * 60 * 1000 # 15 minutes
+TOKEN_EXPIRY_SECONDS = 60 * 60 * 1000 # 1 hour in milliseconds
 
 
 def normalize_email(email: Optional[str]) -> str:
